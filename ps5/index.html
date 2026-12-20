@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -30,8 +29,8 @@ body{
     border:1px solid #26344a;
     border-radius:16px;
     padding:14px;
-    box-shadow:0 0 24px rgba(0,70,160,.12)
-	align-items:center;
+    box-shadow:0 0 24px rgba(0,70,160,.12);
+    align-items:center;
 }
 
 #url_form{
@@ -88,25 +87,51 @@ body{
 }
 
 .nav{
-    display:flex;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
     gap:10px;
-    margin:24px 0
+    margin:24px 0;
 }
 
 .nav button{
+    width:100%;
+    height:48px;
     background:#101a28;
     border:1px solid #23466e;
     color:#dcecff;
     border-radius:10px;
     padding:10px 16px;
     cursor:pointer;
-    font-weight:600
+    font-weight:600;
+    text-align:center;
 }
 
 .nav button:hover{
     background:#163452;
     border-color:#3777bd
+}
+
+/* Dedicated Wobkot entry */
+.nav button.wobkot{
+    grid-column:1 / -1;
+    height:76px;
+    background:#174d36;
+    border:1px solid #35a66f;
+    color:#e5fff1;
+    font-size:18px;
+    font-weight:700;
+    line-height:1.35;
+}
+.nav button.wobkot small{
+    display:block;
+    margin-top:3px;
+    color:#b9e8cf;
+    font-size:12px;
+    font-weight:500;
+}
+.nav button.wobkot:hover{
+    background:#206b49;
+    border-color:#58ce91;
 }
 
 .card{
@@ -137,7 +162,22 @@ p{
     color:#a9d1ff;
     font-size:13px
 }
-
+.nav > button:nth-of-type(4){
+    background:#283833;
+    border-color:#3777bd;
+}
+.nav > button:nth-of-type(5):hover{
+    background:#3007bd;
+    border-color:#4d8fd3;
+}
+.nav > button:nth-of-type(5){
+    background:#2B3B36;
+    border-color:#3777bd;
+}
+.nav > button:nth-of-type(4):hover{
+    background:#3007bd;
+    border-color:#4d8fd3;
+}
 #msgs{
     margin-top:12px;
     color:#8ea7c2;
@@ -153,19 +193,8 @@ p{
 }
 
 @media(max-width:650px){
-    #url_form{
-        flex-direction:column;
-        align-items:stretch
-    }
-
-    #link,
-    .btn{
-        width:100%
-    }
-
-    .actions{
-        display:grid;
-        grid-template-columns:1fr 1fr
+    .nav{
+        grid-template-columns:1fr 1fr;
     }
 }
 </style>
@@ -216,13 +245,6 @@ p{
                 SAVE
             </button>
 
-            <button
-                class="btn"
-                type="button"
-                onclick="update_portal_cache(); return false;">
-                UPDATE CACHE
-            </button>
-
         </div>
 
         <div id="msgs">PS5 Web Portal</div>
@@ -232,29 +254,36 @@ p{
 
 
     <div class="nav">
-		<button
+        <button
             type="button"
-            onclick="window.location.href='http://magnum.web.id/ps5/UMTX';">
-            1.00-5.XX
+            class="wobkot"
+            onclick="window.location.href='https://kar0218.github.io/ps5/wobkot/';">
+            Wobkot Host — PS4 + PS5
+            <small>PS4: 9.00–14.02 &nbsp;|&nbsp; PS5: Offset table 3.00–13.60*</small>
         </button>
 		<button
             type="button"
-            onclick="window.location.href='http://magnum.web.id/ps5/poopspl';">
-            7.00-12.00
+            onclick="window.location.href='https://kar0218.github.io/ps5/UMTX/';">
+            1.00-5.XX <br> (UMTX2)
         </button>
 		<button
             type="button"
-            onclick="window.location.href='http://magnum.web.id/ps5/P2JB';">
-            12.00-12.70
+            onclick="window.location.href='https://kar0218.github.io/ps5/poopspl/';">
+            7.00-12.00 <br> (Poopsploit)
         </button>
 		<button
             type="button"
-            onclick="window.location.href='http://magnum.web.id/ps5/relapse';">
-            7.00-13.60
+            onclick="window.location.href='https://kar0218.github.io/ps5/relapse/';">
+            7.00-13.60 <br> (New Relapse)
+        </button>
+		<button
+            type="button"  id="new-relapse"
+            onclick="window.location.href='https://kar0218.github.io/ps5/pr/';">
+            7.00-13.60 <br> (New Poopsploit+Relapse)
         </button>
 		<button
             type="button"
-            onclick="window.location.href='https://es7in1.site//';">
+            onclick="window.location.href='https://es7in1.site/';">
             ECHO STRETCH
         </button>
         <button
@@ -268,8 +297,15 @@ p{
             onclick="window.location.href='https://www.google.com/';">
             Google
         </button>
+		<button
+            type="button"  id="elfsender"
+            onclick="window.location.href='https://kar0218.github.io/ps5/elfsender/';">
+            PS5 ELF Sender <br> (Sender to Port:9021)
+        </button>
 
-
+    </div>
+    <div style="margin:-12px 0 18px;color:#8293a8;font-size:11px;text-align:center;">
+        *PS5 range indicates firmware versions represented in the offset table; the exact upper supported firmware is not yet confirmed.
     </div>
 
 
@@ -315,17 +351,28 @@ function load_save(){
 }
 
 
-function load_link(){
-
+function load_link() {
     var url = localStorage.getItem("url");
 
-    if(!url){
-        document.getElementById('msgs').innerHTML =
+    if (!url) {
+        document.getElementById("msgs").textContent =
             "No saved URL.";
         return;
     }
 
-    window.location.href = "http://" + url + "/";
+    url = url.trim();
+
+    // Add HTTP only when no protocol is specified
+    if (!/^https?:\/\//i.test(url)) {
+        url = "http://" + url;
+    }
+
+    // Add trailing slash only when needed
+    if (!url.endsWith("/")) {
+        url += "/";
+    }
+
+    window.location.href = url;
 }
 
 
@@ -369,52 +416,11 @@ function load_full(){
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-
     document.getElementById("url_form").addEventListener("submit", function(e) {
-
         e.preventDefault();
-
-        const url = document.getElementById("url_input").value;
-
-        if (url) {
-            window.location.href = url;
-        }
-
+        load_full();
     });
-
 });
-</script>
-
-
-<script>
-(function(){
-    try {
-        if (window.applicationCache && window.applicationCache.status == 0) {
-            window.location.replace("cache.html");
-        }
-    } catch(e) {}
-})();
-
-function update_portal_cache(){
-    if(!window.applicationCache){
-        document.getElementById('msgs').innerHTML =
-            "Application Cache is unavailable.";
-        return false;
-    }
-
-    document.getElementById('msgs').innerHTML =
-        "Opening cache updater...";
-
-    /*
-     * The AppCache update events are handled by cache.html.
-     * Navigate there so the PS5 AppCache page can perform
-     * the update and show the progress correctly.
-     */
-    window.location.href = "cache.html?update=1";
-
-    return false;
-}
-
 </script>
 
 </body>
