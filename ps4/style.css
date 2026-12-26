@@ -34,12 +34,12 @@ box-shadow: 4px 4px 4px black;
 border: 2px solid black;
 border-radius: 10px;
 width: 255px;
-height: 55px;
+height: 100px;
 color:black;
 text-align: center;
 padding: 6px;
 margin: 6px;
-font-size:24px;
+font-size:30px;
 font-family: "Segoe UI", system-ui, sans-serif;
 cursor:pointer;
 }
